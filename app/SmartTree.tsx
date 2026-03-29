@@ -5,6 +5,18 @@ import useLineWidthDpi from "./hooks/useLineWidthDpi";
 import styles from "./tree.module.css";
 import clsx from "clsx";
 
+export const TreeUl: React.FC<React.HTMLAttributes<HTMLUListElement>> = (
+  props,
+) => <ul {...props} />;
+
+export const TreeLi: React.FC<React.LiHTMLAttributes<HTMLLIElement>> = (
+  props,
+) => <li {...props} />;
+
+export const TreeNode: React.FC<React.HTMLAttributes<HTMLElement>> = (
+  props,
+) => <code {...props} />;
+
 type SmartTreeProps = React.HTMLAttributes<HTMLDivElement> & {
   children?: React.ReactNode;
   loading?: React.ReactNode;
@@ -37,7 +49,7 @@ export default function SmartTree({
   style,
   ...rest
 }: SmartTreeProps) {
-  const treeRef = useRef<HTMLDivElement | null>(null);
+  const treeRef = useRef<HTMLDivElement | null>(null); // No-op placeholder
   const { isLoading, lineWidthDpi } = useLineWidthDpi(lineWidth, treeRef);
 
   return (
