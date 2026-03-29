@@ -1,12 +1,17 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import SmartTree, { TreeUl, TreeLi, TreeNode } from "./SmartTree";
 
+const SmartTreeLitDemo = dynamic(() => import("./SmartTreeLitDemo"), {
+  ssr: false,
+});
+
 export default function Home() {
   const [lineWidth, setLineWidth] = useState<number>(2);
-  const [lineColor, setLineColor] = useState<string>("#fff");
-  const [cardColor, setCardColor] = useState<string>("#fff");
+  const [lineColor, setLineColor] = useState<string>("#ffffff");
+  const [cardColor, setCardColor] = useState<string>("#ffffff");
   const [cardBorderRadius, setCardBorderRadius] = useState<number>(8);
   const [lineBorderRadius, setLineBorderRadius] = useState<number>(8);
   const [seperator, setSeperator] = useState<number>(20);
@@ -356,182 +361,214 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <SmartTree
-        lineWidth={lineWidth}
-        lineColor={lineColor}
-        loading={<div className="tree-loading">Loading...</div>}
-        cardColor={cardColor}
-        cardBorderRadius={cardBorderRadius}
-        lineBorderRadius={lineBorderRadius}
-        seperator={seperator}
-        padding={padding}
-        lineBorderStyle={lineBorderStyle}
-        cardbackgroundColor={`rgba(${cardBackgroundColor.r} ${cardBackgroundColor.g} ${cardBackgroundColor.b} / ${cardBackgroundColor.a})`}
-        cardBorderStyle={cardBorderStyle}
-        style={{
-          backgroundImage:
-            'url("https://images.unsplash.com/photo-1763615445655-5e1fc4c549d4?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Z3JhZGllbnQlMjBwYXR0ZXJufGVufDB8fDB8fHww")',
-        }}
-        className="bg-fixed bg-cover bg-center inline-flex overflow-auto max-w-full"
-      >
-        <TreeUl>
-          <TreeLi>
-            <TreeNode>Emma Johnson</TreeNode>
-            <TreeUl>
-              <TreeLi>
-                <TreeNode>Liam A. Carter</TreeNode>
-                <TreeUl>
-                  <TreeLi>
-                    <TreeNode>Olivia Marie Thompson</TreeNode>
-                  </TreeLi>
-                </TreeUl>
-              </TreeLi>
-              <TreeLi>
-                <TreeNode>Noah Alexander Smith</TreeNode>
-                <TreeUl>
-                  <TreeLi>
-                    <TreeNode>Sophia Lee Martinez</TreeNode>
-                    <TreeUl>
-                      <TreeLi>
-                        <TreeNode>Isabella Grace Nguyen</TreeNode>
-                      </TreeLi>
-                      <TreeLi>
-                        <TreeNode>Mason J. Reynolds</TreeNode>
-                      </TreeLi>
-                    </TreeUl>
-                  </TreeLi>
-                  <TreeLi>
-                    <TreeNode>Lucas Benjamin Ortiz</TreeNode>
-                    <TreeUl>
-                      <TreeLi>
-                        <TreeNode>Ava Rose Kim</TreeNode>
-                      </TreeLi>
-                      <TreeLi>
-                        <TreeNode>Ethan Michael Brown</TreeNode>
-                      </TreeLi>
-                      <TreeLi>
-                        <TreeNode>Mia Isabella Davis</TreeNode>
-                      </TreeLi>
-                      <TreeLi>
-                        <TreeNode>Jackson Thomas Wilson</TreeNode>
-                      </TreeLi>
-                    </TreeUl>
-                  </TreeLi>
-                  <TreeLi>
-                    <TreeNode>Charlotte Anne Lopez</TreeNode>
-                    <TreeUl>
-                      <TreeLi>
-                        <TreeNode>Henry Oliver Clark</TreeNode>
-                      </TreeLi>
-                      <TreeLi>
-                        <TreeNode>Amelia Victoria Wright</TreeNode>
-                        <TreeUl>
-                          <TreeLi>
-                            <TreeNode>Daniel Lee Parker</TreeNode>
-                          </TreeLi>
-                          <TreeLi>
-                            <TreeNode>Harper Noelle Moore</TreeNode>
-                          </TreeLi>
-                          <TreeLi>
-                            <TreeNode>Benjamin Cole Rivera</TreeNode>
-                          </TreeLi>
-                        </TreeUl>
-                      </TreeLi>
-                    </TreeUl>
-                  </TreeLi>
-                  <TreeLi>
-                    <TreeNode>Evelyn Ruth Hughes</TreeNode>
-                    <TreeUl>
-                      <TreeLi>
-                        <TreeNode>Samuel Patrick Young</TreeNode>
-                      </TreeLi>
-                      <TreeLi>
-                        <TreeNode>Chloe Elizabeth Scott</TreeNode>
-                      </TreeLi>
-                      <TreeLi>
-                        <TreeNode>Gabriel Isaac Foster</TreeNode>
-                        <TreeUl>
-                          <TreeLi>
-                            <TreeNode>Natalie Joy Bennett</TreeNode>
-                          </TreeLi>
-                        </TreeUl>
-                      </TreeLi>
-                    </TreeUl>
-                  </TreeLi>
-                  <TreeLi>
-                    <TreeNode>Matthew Scott Hall</TreeNode>
-                    <TreeUl>
-                      <TreeLi>
-                        <TreeNode>Victoria Lynn Adams</TreeNode>
-                        <TreeUl>
-                          <TreeLi>
-                            <TreeNode>Joshua David King</TreeNode>
-                          </TreeLi>
-                          <TreeLi>
-                            <TreeNode>Olivia Jean Peters</TreeNode>
-                            <TreeUl>
-                              <TreeLi>
-                                <TreeNode>Margaret L. O&apos;Connor</TreeNode>
-                              </TreeLi>
-                            </TreeUl>
-                          </TreeLi>
-                          <TreeLi>
-                            <TreeNode>Ryan Thomas Blake</TreeNode>
-                            <TreeUl>
-                              <TreeLi>
-                                <TreeNode>Zoe Camille Brooks</TreeNode>
-                              </TreeLi>
-                              <TreeLi>
-                                <TreeNode>Anthony R. Silva</TreeNode>
-                                <TreeUl>
-                                  <TreeLi>
-                                    <TreeNode>Sophia Lynn Barrett</TreeNode>
-                                  </TreeLi>
-                                  <TreeLi>
-                                    <TreeNode>William H. Price</TreeNode>
-                                  </TreeLi>
-                                  <TreeLi>
-                                    <TreeNode>Grace Emily Ford</TreeNode>
-                                    <TreeUl>
-                                      <TreeLi>
-                                        <TreeNode>Jacob Aiden Knight</TreeNode>
-                                      </TreeLi>
-                                    </TreeUl>
-                                  </TreeLi>
-                                  <TreeLi>
-                                    <TreeNode>Nora Quinn Ellis</TreeNode>
-                                  </TreeLi>
-                                </TreeUl>
-                              </TreeLi>
-                              <TreeLi>
-                                <TreeNode>Leah Morgan Ortiz</TreeNode>
-                              </TreeLi>
-                            </TreeUl>
-                          </TreeLi>
-                          <TreeLi>
-                            <TreeNode>Eric Daniel Hayes</TreeNode>
-                            <TreeUl>
-                              <TreeLi>
-                                <TreeNode>Anna K. Reed</TreeNode>
-                              </TreeLi>
-                              <TreeLi>
-                                <TreeNode>Peter James Cole</TreeNode>
-                              </TreeLi>
-                              <TreeLi>
-                                <TreeNode>Ruby Claire Stone</TreeNode>
-                              </TreeLi>
-                            </TreeUl>
-                          </TreeLi>
-                        </TreeUl>
-                      </TreeLi>
-                    </TreeUl>
-                  </TreeLi>
-                </TreeUl>
-              </TreeLi>
-            </TreeUl>
-          </TreeLi>
-        </TreeUl>
-      </SmartTree>
+      <section className="grid gap-4 text-white">
+        <div className="text-center grid gap-1">
+          <h2 className="text-2xl">Lit Web Component</h2>
+          <p className="text-sm text-white/70">
+            This version uses Lit custom elements and is rendered above the
+            existing React component for direct comparison.
+          </p>
+        </div>
+        <SmartTreeLitDemo
+          lineWidth={lineWidth}
+          lineColor={lineColor}
+          cardColor={cardColor}
+          cardBorderRadius={cardBorderRadius}
+          lineBorderRadius={lineBorderRadius}
+          seperator={seperator}
+          padding={padding}
+          lineBorderStyle={lineBorderStyle}
+          cardbackgroundColor={`rgba(${cardBackgroundColor.r} ${cardBackgroundColor.g} ${cardBackgroundColor.b} / ${cardBackgroundColor.a})`}
+          cardBorderStyle={cardBorderStyle}
+        />
+      </section>
+      <section className="grid gap-4 text-white">
+        <div className="text-center grid gap-1">
+          <h2 className="text-2xl">React Component</h2>
+          <p className="text-sm text-white/70">
+            This is the original React SmartTree implementation, kept in place
+            for comparison.
+          </p>
+        </div>
+        <SmartTree
+          lineWidth={lineWidth}
+          lineColor={lineColor}
+          loading={<div className="tree-loading">Loading...</div>}
+          cardColor={cardColor}
+          cardBorderRadius={cardBorderRadius}
+          lineBorderRadius={lineBorderRadius}
+          seperator={seperator}
+          padding={padding}
+          lineBorderStyle={lineBorderStyle}
+          cardbackgroundColor={`rgba(${cardBackgroundColor.r} ${cardBackgroundColor.g} ${cardBackgroundColor.b} / ${cardBackgroundColor.a})`}
+          cardBorderStyle={cardBorderStyle}
+          style={{
+            backgroundImage:
+              'url("https://images.unsplash.com/photo-1763615445655-5e1fc4c549d4?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Z3JhZGllbnQlMjBwYXR0ZXJufGVufDB8fDB8fHww")',
+          }}
+          className="bg-fixed bg-cover bg-center inline-flex overflow-auto max-w-full"
+        >
+          <TreeUl>
+            <TreeLi>
+              <TreeNode>Emma Johnson</TreeNode>
+              <TreeUl>
+                <TreeLi>
+                  <TreeNode>Liam A. Carter</TreeNode>
+                  <TreeUl>
+                    <TreeLi>
+                      <TreeNode>Olivia Marie Thompson</TreeNode>
+                    </TreeLi>
+                  </TreeUl>
+                </TreeLi>
+                <TreeLi>
+                  <TreeNode>Noah Alexander Smith</TreeNode>
+                  <TreeUl>
+                    <TreeLi>
+                      <TreeNode>Sophia Lee Martinez</TreeNode>
+                      <TreeUl>
+                        <TreeLi>
+                          <TreeNode>Isabella Grace Nguyen</TreeNode>
+                        </TreeLi>
+                        <TreeLi>
+                          <TreeNode>Mason J. Reynolds</TreeNode>
+                        </TreeLi>
+                      </TreeUl>
+                    </TreeLi>
+                    <TreeLi>
+                      <TreeNode>Lucas Benjamin Ortiz</TreeNode>
+                      <TreeUl>
+                        <TreeLi>
+                          <TreeNode>Ava Rose Kim</TreeNode>
+                        </TreeLi>
+                        <TreeLi>
+                          <TreeNode>Ethan Michael Brown</TreeNode>
+                        </TreeLi>
+                        <TreeLi>
+                          <TreeNode>Mia Isabella Davis</TreeNode>
+                        </TreeLi>
+                        <TreeLi>
+                          <TreeNode>Jackson Thomas Wilson</TreeNode>
+                        </TreeLi>
+                      </TreeUl>
+                    </TreeLi>
+                    <TreeLi>
+                      <TreeNode>Charlotte Anne Lopez</TreeNode>
+                      <TreeUl>
+                        <TreeLi>
+                          <TreeNode>Henry Oliver Clark</TreeNode>
+                        </TreeLi>
+                        <TreeLi>
+                          <TreeNode>Amelia Victoria Wright</TreeNode>
+                          <TreeUl>
+                            <TreeLi>
+                              <TreeNode>Daniel Lee Parker</TreeNode>
+                            </TreeLi>
+                            <TreeLi>
+                              <TreeNode>Harper Noelle Moore</TreeNode>
+                            </TreeLi>
+                            <TreeLi>
+                              <TreeNode>Benjamin Cole Rivera</TreeNode>
+                            </TreeLi>
+                          </TreeUl>
+                        </TreeLi>
+                      </TreeUl>
+                    </TreeLi>
+                    <TreeLi>
+                      <TreeNode>Evelyn Ruth Hughes</TreeNode>
+                      <TreeUl>
+                        <TreeLi>
+                          <TreeNode>Samuel Patrick Young</TreeNode>
+                        </TreeLi>
+                        <TreeLi>
+                          <TreeNode>Chloe Elizabeth Scott</TreeNode>
+                        </TreeLi>
+                        <TreeLi>
+                          <TreeNode>Gabriel Isaac Foster</TreeNode>
+                          <TreeUl>
+                            <TreeLi>
+                              <TreeNode>Natalie Joy Bennett</TreeNode>
+                            </TreeLi>
+                          </TreeUl>
+                        </TreeLi>
+                      </TreeUl>
+                    </TreeLi>
+                    <TreeLi>
+                      <TreeNode>Matthew Scott Hall</TreeNode>
+                      <TreeUl>
+                        <TreeLi>
+                          <TreeNode>Victoria Lynn Adams</TreeNode>
+                          <TreeUl>
+                            <TreeLi>
+                              <TreeNode>Joshua David King</TreeNode>
+                            </TreeLi>
+                            <TreeLi>
+                              <TreeNode>Olivia Jean Peters</TreeNode>
+                              <TreeUl>
+                                <TreeLi>
+                                  <TreeNode>Margaret L. O&apos;Connor</TreeNode>
+                                </TreeLi>
+                              </TreeUl>
+                            </TreeLi>
+                            <TreeLi>
+                              <TreeNode>Ryan Thomas Blake</TreeNode>
+                              <TreeUl>
+                                <TreeLi>
+                                  <TreeNode>Zoe Camille Brooks</TreeNode>
+                                </TreeLi>
+                                <TreeLi>
+                                  <TreeNode>Anthony R. Silva</TreeNode>
+                                  <TreeUl>
+                                    <TreeLi>
+                                      <TreeNode>Sophia Lynn Barrett</TreeNode>
+                                    </TreeLi>
+                                    <TreeLi>
+                                      <TreeNode>William H. Price</TreeNode>
+                                    </TreeLi>
+                                    <TreeLi>
+                                      <TreeNode>Grace Emily Ford</TreeNode>
+                                      <TreeUl>
+                                        <TreeLi>
+                                          <TreeNode>
+                                            Jacob Aiden Knight
+                                          </TreeNode>
+                                        </TreeLi>
+                                      </TreeUl>
+                                    </TreeLi>
+                                    <TreeLi>
+                                      <TreeNode>Nora Quinn Ellis</TreeNode>
+                                    </TreeLi>
+                                  </TreeUl>
+                                </TreeLi>
+                                <TreeLi>
+                                  <TreeNode>Leah Morgan Ortiz</TreeNode>
+                                </TreeLi>
+                              </TreeUl>
+                            </TreeLi>
+                            <TreeLi>
+                              <TreeNode>Eric Daniel Hayes</TreeNode>
+                              <TreeUl>
+                                <TreeLi>
+                                  <TreeNode>Anna K. Reed</TreeNode>
+                                </TreeLi>
+                                <TreeLi>
+                                  <TreeNode>Peter James Cole</TreeNode>
+                                </TreeLi>
+                                <TreeLi>
+                                  <TreeNode>Ruby Claire Stone</TreeNode>
+                                </TreeLi>
+                              </TreeUl>
+                            </TreeLi>
+                          </TreeUl>
+                        </TreeLi>
+                      </TreeUl>
+                    </TreeLi>
+                  </TreeUl>
+                </TreeLi>
+              </TreeUl>
+            </TreeLi>
+          </TreeUl>
+        </SmartTree>
+      </section>
     </>
   );
 }
