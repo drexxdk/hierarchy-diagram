@@ -1,63 +1,26 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import clsx from "clsx";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import SmartTree, { TreeUl, TreeLi, TreeNode } from "./SmartTree";
 
-const SmartTreeLitDemo = dynamic(() => import("./SmartTreeLitDemo"), {
-  ssr: false,
-});
-
 export default function Home() {
   const [lineWidth, setLineWidth] = useState<number>(2);
   const [lineColor, setLineColor] = useState<string>("#ffffff");
-  const [cardColor, setCardColor] = useState<string>("#ffffff");
+  const [cardBorder, setCardBorder] = useState<boolean>(true);
+  const [cardBorderColor, setCardBorderColor] = useState<string>("#ffffff");
+  const [cardBorderWidth, setCardBorderWidth] = useState<number>(2);
   const [cardBorderRadius, setCardBorderRadius] = useState<number>(8);
   const [lineBorderRadius, setLineBorderRadius] = useState<number>(8);
   const [seperator, setSeperator] = useState<number>(20);
   const [padding, setPadding] = useState<number>(20);
-  const [treeClasses, setTreeClasses] = useState<string>("");
-  const [defaultListClasses, setDefaultListClasses] = useState<string>("");
-  const [defaultItemClasses, setDefaultItemClasses] = useState<string>("");
-  const [defaultNodeClasses, setDefaultNodeClasses] = useState<string>("");
+  const [defaultCardClasses, setDefaultCardClasses] = useState<string>("");
   const [lineBorderStyle, setLineBorderStyle] = useState<
     "solid" | "dashed" | "dotted"
   >("solid");
   const [cardBorderStyle, setCardBorderStyle] = useState<
     "solid" | "dashed" | "dotted"
   >("solid");
-  const [cardBackgroundColor, setCardBackgroundColor] = useState<{
-    r: number;
-    g: number;
-    b: number;
-    a: number;
-  }>({ r: 255, g: 255, b: 255, a: 0.3 });
-
-  function toHex(n: number) {
-    return n.toString(16).padStart(2, "0");
-  }
-
-  function rgbToHex({ r, g, b }: { r: number; g: number; b: number }) {
-    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
-  }
-
-  function hexToRgb(hex: string) {
-    if (!hex) return null;
-    let h = hex.replace("#", "");
-    if (h.length === 3)
-      h = h
-        .split("")
-        .map((c) => c + c)
-        .join("");
-    if (h.length !== 6) return null;
-    const r = parseInt(h.slice(0, 2), 16);
-    const g = parseInt(h.slice(2, 4), 16);
-    const b = parseInt(h.slice(4, 6), 16);
-    if ([r, g, b].some((v) => Number.isNaN(v))) return null;
-    return { r, g, b };
-  }
 
   return (
     <>
@@ -78,14 +41,49 @@ export default function Home() {
               <tbody>
                 <tr>
                   <th className="p-2">
-                    <label htmlFor="card-color">Line color:</label>
+                    <label htmlFor="card-border-enabled">Use border:</label>
+                  </th>
+                  <td className="p-2">
+                    <label className="inline-flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={cardBorder}
+                        onChange={(e) => setCardBorder(e.target.checked)}
+                        name="card-border-enabled"
+                      />
+                      <span>Show node border</span>
+                    </label>
+                  </td>
+                </tr>
+                <tr>
+                  <th className="p-2">
+                    <label htmlFor="card-border-color">Border color:</label>
                   </th>
                   <td className="p-2">
                     <input
                       type="color"
-                      value={cardColor}
-                      onChange={(e) => setCardColor(e.target.value)}
-                      name="card-color"
+                      value={cardBorderColor}
+                      onChange={(e) => setCardBorderColor(e.target.value)}
+                      name="card-border-color"
+                      disabled={!cardBorder}
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <th className="p-2">
+                    <label htmlFor="card-border-width">Border width:</label>
+                  </th>
+                  <td className="p-2">
+                    <input
+                      type="range"
+                      min={1}
+                      max={20}
+                      value={cardBorderWidth}
+                      onChange={(e) =>
+                        setCardBorderWidth(Number(e.target.value))
+                      }
+                      name="card-border-width"
+                      disabled={!cardBorder}
                     />
                   </td>
                 </tr>
@@ -108,15 +106,17 @@ export default function Home() {
                 </tr>
                 <tr>
                   <th className="p-2">
-                    <label htmlFor="default-node-classes">Node classes:</label>
+                    <label htmlFor="default-node-classes">
+                      Default card classes:
+                    </label>
                   </th>
                   <td className="p-2">
                     <input
                       type="text"
-                      value={defaultNodeClasses}
-                      onChange={(e) => setDefaultNodeClasses(e.target.value)}
-                      name="default-node-classes"
-                      placeholder="px-4 py-2 bg-white/20"
+                      value={defaultCardClasses}
+                      onChange={(e) => setDefaultCardClasses(e.target.value)}
+                      name="default-card-classes"
+                      placeholder="bg-white/20 text-white"
                       className="w-full min-w-72 rounded border border-white/20 bg-black/20 px-3 py-2 text-sm text-white"
                     />
                   </td>
@@ -131,7 +131,7 @@ export default function Home() {
                       <div className="inline-flex gap-2 items-center">
                         <input
                           type="radio"
-                          id="solid"
+                          id="card-solid"
                           name="card-border-style"
                           value="solid"
                           checked={cardBorderStyle === "solid"}
@@ -140,13 +140,14 @@ export default function Home() {
                               e.target.value as "solid" | "dashed" | "dotted",
                             )
                           }
+                          disabled={!cardBorder}
                         />
-                        <label htmlFor="solid">Solid</label>
+                        <label htmlFor="card-solid">Solid</label>
                       </div>
                       <div className="inline-flex gap-2 items-center">
                         <input
                           type="radio"
-                          id="dashed"
+                          id="card-dashed"
                           name="card-border-style"
                           value="dashed"
                           checked={cardBorderStyle === "dashed"}
@@ -155,13 +156,14 @@ export default function Home() {
                               e.target.value as "solid" | "dashed" | "dotted",
                             )
                           }
+                          disabled={!cardBorder}
                         />
-                        <label htmlFor="dashed">Dashed</label>
+                        <label htmlFor="card-dashed">Dashed</label>
                       </div>
                       <div className="inline-flex gap-2 items-center">
                         <input
                           type="radio"
-                          id="dotted"
+                          id="card-dotted"
                           name="card-border-style"
                           value="dotted"
                           checked={cardBorderStyle === "dotted"}
@@ -170,51 +172,10 @@ export default function Home() {
                               e.target.value as "solid" | "dashed" | "dotted",
                             )
                           }
+                          disabled={!cardBorder}
                         />
-                        <label htmlFor="dotted">Dotted</label>
+                        <label htmlFor="card-dotted">Dotted</label>
                       </div>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <th className="p-2">
-                    <label htmlFor="card-background-color">
-                      Background color:
-                    </label>
-                  </th>
-                  <td className="p-2">
-                    <div className="inline-flex gap-2 items-center">
-                      <input
-                        type="color"
-                        value={rgbToHex(cardBackgroundColor)}
-                        onChange={(e) => {
-                          const hex = e.target.value;
-                          const rgb = hexToRgb(hex);
-                          if (rgb) {
-                            setCardBackgroundColor((prev) => ({
-                              ...prev,
-                              r: rgb.r,
-                              g: rgb.g,
-                              b: rgb.b,
-                            }));
-                          }
-                        }}
-                        name="card-background-color"
-                      />
-                      <input
-                        type="range"
-                        id="alpha"
-                        min="0"
-                        max="1"
-                        step="0.1"
-                        value={cardBackgroundColor.a}
-                        onChange={(e) =>
-                          setCardBackgroundColor((prev) => ({
-                            ...prev,
-                            a: Number(e.target.value),
-                          }))
-                        }
-                      />
                     </div>
                   </td>
                 </tr>
@@ -271,7 +232,7 @@ export default function Home() {
                       <div className="inline-flex gap-2 items-center">
                         <input
                           type="radio"
-                          id="solid"
+                          id="line-solid"
                           name="line-border-style"
                           value="solid"
                           checked={lineBorderStyle === "solid"}
@@ -281,12 +242,12 @@ export default function Home() {
                             )
                           }
                         />
-                        <label htmlFor="solid">Solid</label>
+                        <label htmlFor="line-solid">Solid</label>
                       </div>
                       <div className="inline-flex gap-2 items-center">
                         <input
                           type="radio"
-                          id="dashed"
+                          id="line-dashed"
                           name="line-border-style"
                           value="dashed"
                           checked={lineBorderStyle === "dashed"}
@@ -296,12 +257,12 @@ export default function Home() {
                             )
                           }
                         />
-                        <label htmlFor="dashed">Dashed</label>
+                        <label htmlFor="line-dashed">Dashed</label>
                       </div>
                       <div className="inline-flex gap-2 items-center">
                         <input
                           type="radio"
-                          id="dotted"
+                          id="line-dotted"
                           name="line-border-style"
                           value="dotted"
                           checked={lineBorderStyle === "dotted"}
@@ -311,7 +272,7 @@ export default function Home() {
                             )
                           }
                         />
-                        <label htmlFor="dotted">Dotted</label>
+                        <label htmlFor="line-dotted">Dotted</label>
                       </div>
                     </div>
                   </td>
@@ -349,51 +310,6 @@ export default function Home() {
               <tbody>
                 <tr>
                   <th className="p-2">
-                    <label htmlFor="tree-classes">Tree classes:</label>
-                  </th>
-                  <td className="p-2">
-                    <input
-                      type="text"
-                      value={treeClasses}
-                      onChange={(e) => setTreeClasses(e.target.value)}
-                      name="tree-classes"
-                      placeholder="backdrop-blur-sm"
-                      className="w-full min-w-72 rounded border border-white/20 bg-black/20 px-3 py-2 text-sm text-white"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <th className="p-2">
-                    <label htmlFor="default-list-classes">List classes:</label>
-                  </th>
-                  <td className="p-2">
-                    <input
-                      type="text"
-                      value={defaultListClasses}
-                      onChange={(e) => setDefaultListClasses(e.target.value)}
-                      name="default-list-classes"
-                      placeholder=""
-                      className="w-full min-w-72 rounded border border-white/20 bg-black/20 px-3 py-2 text-sm text-white"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <th className="p-2">
-                    <label htmlFor="default-item-classes">Item classes:</label>
-                  </th>
-                  <td className="p-2">
-                    <input
-                      type="text"
-                      value={defaultItemClasses}
-                      onChange={(e) => setDefaultItemClasses(e.target.value)}
-                      name="default-item-classes"
-                      placeholder=""
-                      className="w-full min-w-72 rounded border border-white/20 bg-black/20 px-3 py-2 text-sm text-white"
-                    />
-                  </td>
-                </tr>
-                <tr>
-                  <th className="p-2">
                     <label htmlFor="tree-padding">Padding:</label>
                   </th>
                   <td className="p-2">
@@ -428,62 +344,33 @@ export default function Home() {
       </div>
       <section className="grid gap-4 text-white">
         <div className="text-center grid gap-1">
-          <h2 className="text-2xl">Lit Web Component</h2>
+          <h2 className="text-2xl">SmartTree</h2>
           <p className="text-sm text-white/70">
-            This version uses Lit custom elements and is rendered above the
-            existing React component for direct comparison.
-          </p>
-        </div>
-        <SmartTreeLitDemo
-          lineWidth={lineWidth}
-          lineColor={lineColor}
-          cardColor={cardColor}
-          cardBorderRadius={cardBorderRadius}
-          lineBorderRadius={lineBorderRadius}
-          seperator={seperator}
-          padding={padding}
-          lineBorderStyle={lineBorderStyle}
-          cardbackgroundColor={`rgba(${cardBackgroundColor.r} ${cardBackgroundColor.g} ${cardBackgroundColor.b} / ${cardBackgroundColor.a})`}
-          cardBorderStyle={cardBorderStyle}
-          treeClasses={treeClasses}
-          defaultListClasses={defaultListClasses}
-          defaultItemClasses={defaultItemClasses}
-          defaultNodeClasses={defaultNodeClasses}
-        />
-      </section>
-      <section className="grid gap-4 text-white">
-        <div className="text-center grid gap-1">
-          <h2 className="text-2xl">React Component</h2>
-          <p className="text-sm text-white/70">
-            This is the original React SmartTree implementation, kept in place
-            for comparison.
+            This is the supported React implementation with class-based node
+            customization and strict development-time structure validation.
           </p>
         </div>
         <SmartTree
           lineWidth={lineWidth}
           lineColor={lineColor}
           loading={<div className="tree-loading">Loading...</div>}
-          cardColor={cardColor}
+          cardBorder={cardBorder}
+          cardBorderColor={cardBorderColor}
+          cardBorderWidth={cardBorderWidth}
           cardBorderRadius={cardBorderRadius}
           lineBorderRadius={lineBorderRadius}
           seperator={seperator}
           padding={padding}
           lineBorderStyle={lineBorderStyle}
-          cardbackgroundColor={`rgba(${cardBackgroundColor.r} ${cardBackgroundColor.g} ${cardBackgroundColor.b} / ${cardBackgroundColor.a})`}
           cardBorderStyle={cardBorderStyle}
-          defaultListClasses={defaultListClasses}
-          defaultItemClasses={defaultItemClasses}
-          defaultNodeClasses={defaultNodeClasses}
+          defaultCardClasses={defaultCardClasses}
           style={
             {
               backgroundImage:
                 'url("https://images.unsplash.com/photo-1763615445655-5e1fc4c549d4?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Z3JhZGllbnQlMjBwYXR0ZXJufGVufDB8fDB8fHww")',
             } as CSSProperties
           }
-          className={clsx(
-            "bg-fixed bg-cover bg-center inline-flex overflow-auto max-w-full",
-            treeClasses,
-          )}
+          className="bg-fixed bg-cover bg-center inline-flex overflow-auto max-w-full"
         >
           <TreeUl>
             <TreeLi>

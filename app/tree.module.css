@@ -1,13 +1,13 @@
 .tree {
   --tree-padding: 20px;
   --tree-seperator: 20px;
-  --tree-line-color: white; /* connector & node border color */
-  --tree-line-width: 2px; /* thickness of every connector line & node border */
+  --tree-line-color: white; /* connector color */
+  --tree-line-width: 2px; /* thickness of every connector line */
   --_tree-line-half: calc(var(--tree-line-width) / 2);
   --tree-line-border-radius: 10px; /* corner radius for rounded connectors (0 = square) */
   --tree-line-border-style: solid; /* border style for connectors (e.g. dashed) */
-  --tree-card-color: white;
-  --tree-card-background-color: rgb(255 255 255 / 0.3);
+  --tree-card-border-color: white;
+  --tree-card-border-width: 0px;
   --tree-card-border-radius: 8px; /* border-radius of <code> node boxes */
   --tree-card-border-style: solid; /* border style for node boxes (e.g. dashed) */
   /* Clamped radii so arcs never exceed available space */
@@ -62,13 +62,12 @@
   height: calc(var(--tree-seperator) * 2 + var(--tree-line-width));
 }
 :where(.tree code) {
-  border: var(--tree-line-width) var(--tree-card-border-style)
-    var(--tree-card-color);
+  border: var(--tree-card-border-width) var(--tree-card-border-style)
+    var(--tree-card-border-color);
   border-radius: var(--tree-card-border-radius);
   display: inline-flex;
   position: relative;
   padding: 10px;
-  background-color: var(--tree-card-background-color);
 }
 .tree ul {
   position: relative;

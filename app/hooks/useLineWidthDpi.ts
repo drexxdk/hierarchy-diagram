@@ -6,7 +6,9 @@ export default function useLineWidthDpi(
   targetRef?: RefObject<HTMLElement | null> | null,
 ) {
   // Initialize to the provided `lineWidth` so SSR and client initial HTML match.
-  const [lineWidthDpi, setDpiOptimizedLineWidth] = useState<number>(() => lineWidth);
+  const [lineWidthDpi, setDpiOptimizedLineWidth] = useState<number>(
+    () => lineWidth,
+  );
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
@@ -17,11 +19,10 @@ export default function useLineWidthDpi(
       const effective = Math.ceil(lineWidth * dpr) / dpr;
       setDpiOptimizedLineWidth(effective);
 
-      // mark as loaded when the target element is present; the caller
-      // will set the CSS variables via inline `style` using the returned value.
-      const targetEl = (targetRef?.current as HTMLElement) ?? null;
-      if (targetEl) setIsLoading(false);
-      else setIsLoading(true);
+      // Once the client has calculated the effective line width, the caller
+      // can render immediately without depending on the tree element already
+      // being mounted.
+      setIsLoading(false);
     }
 
     update();
