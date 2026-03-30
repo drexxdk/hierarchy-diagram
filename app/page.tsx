@@ -1,6 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import clsx from "clsx";
+import type { CSSProperties } from "react";
 import { useState } from "react";
 import SmartTree, { TreeUl, TreeLi, TreeNode } from "./SmartTree";
 
@@ -16,6 +18,10 @@ export default function Home() {
   const [lineBorderRadius, setLineBorderRadius] = useState<number>(8);
   const [seperator, setSeperator] = useState<number>(20);
   const [padding, setPadding] = useState<number>(20);
+  const [treeClasses, setTreeClasses] = useState<string>("");
+  const [defaultListClasses, setDefaultListClasses] = useState<string>("");
+  const [defaultItemClasses, setDefaultItemClasses] = useState<string>("");
+  const [defaultNodeClasses, setDefaultNodeClasses] = useState<string>("");
   const [lineBorderStyle, setLineBorderStyle] = useState<
     "solid" | "dashed" | "dotted"
   >("solid");
@@ -97,6 +103,21 @@ export default function Home() {
                         setCardBorderRadius(Number(e.target.value))
                       }
                       name="card-border-radius"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <th className="p-2">
+                    <label htmlFor="default-node-classes">Node classes:</label>
+                  </th>
+                  <td className="p-2">
+                    <input
+                      type="text"
+                      value={defaultNodeClasses}
+                      onChange={(e) => setDefaultNodeClasses(e.target.value)}
+                      name="default-node-classes"
+                      placeholder="px-4 py-2 bg-white/20"
+                      className="w-full min-w-72 rounded border border-white/20 bg-black/20 px-3 py-2 text-sm text-white"
                     />
                   </td>
                 </tr>
@@ -328,6 +349,51 @@ export default function Home() {
               <tbody>
                 <tr>
                   <th className="p-2">
+                    <label htmlFor="tree-classes">Tree classes:</label>
+                  </th>
+                  <td className="p-2">
+                    <input
+                      type="text"
+                      value={treeClasses}
+                      onChange={(e) => setTreeClasses(e.target.value)}
+                      name="tree-classes"
+                      placeholder="backdrop-blur-sm"
+                      className="w-full min-w-72 rounded border border-white/20 bg-black/20 px-3 py-2 text-sm text-white"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <th className="p-2">
+                    <label htmlFor="default-list-classes">List classes:</label>
+                  </th>
+                  <td className="p-2">
+                    <input
+                      type="text"
+                      value={defaultListClasses}
+                      onChange={(e) => setDefaultListClasses(e.target.value)}
+                      name="default-list-classes"
+                      placeholder=""
+                      className="w-full min-w-72 rounded border border-white/20 bg-black/20 px-3 py-2 text-sm text-white"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <th className="p-2">
+                    <label htmlFor="default-item-classes">Item classes:</label>
+                  </th>
+                  <td className="p-2">
+                    <input
+                      type="text"
+                      value={defaultItemClasses}
+                      onChange={(e) => setDefaultItemClasses(e.target.value)}
+                      name="default-item-classes"
+                      placeholder=""
+                      className="w-full min-w-72 rounded border border-white/20 bg-black/20 px-3 py-2 text-sm text-white"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <th className="p-2">
                     <label htmlFor="tree-padding">Padding:</label>
                   </th>
                   <td className="p-2">
@@ -337,7 +403,6 @@ export default function Home() {
                       max={100}
                       value={padding}
                       onChange={(e) => setPadding(Number(e.target.value))}
-                      name="tree-padding"
                     />
                   </td>
                 </tr>
@@ -380,6 +445,10 @@ export default function Home() {
           lineBorderStyle={lineBorderStyle}
           cardbackgroundColor={`rgba(${cardBackgroundColor.r} ${cardBackgroundColor.g} ${cardBackgroundColor.b} / ${cardBackgroundColor.a})`}
           cardBorderStyle={cardBorderStyle}
+          treeClasses={treeClasses}
+          defaultListClasses={defaultListClasses}
+          defaultItemClasses={defaultItemClasses}
+          defaultNodeClasses={defaultNodeClasses}
         />
       </section>
       <section className="grid gap-4 text-white">
@@ -402,15 +471,25 @@ export default function Home() {
           lineBorderStyle={lineBorderStyle}
           cardbackgroundColor={`rgba(${cardBackgroundColor.r} ${cardBackgroundColor.g} ${cardBackgroundColor.b} / ${cardBackgroundColor.a})`}
           cardBorderStyle={cardBorderStyle}
-          style={{
-            backgroundImage:
-              'url("https://images.unsplash.com/photo-1763615445655-5e1fc4c549d4?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Z3JhZGllbnQlMjBwYXR0ZXJufGVufDB8fDB8fHww")',
-          }}
-          className="bg-fixed bg-cover bg-center inline-flex overflow-auto max-w-full"
+          defaultListClasses={defaultListClasses}
+          defaultItemClasses={defaultItemClasses}
+          defaultNodeClasses={defaultNodeClasses}
+          style={
+            {
+              backgroundImage:
+                'url("https://images.unsplash.com/photo-1763615445655-5e1fc4c549d4?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Z3JhZGllbnQlMjBwYXR0ZXJufGVufDB8fDB8fHww")',
+            } as CSSProperties
+          }
+          className={clsx(
+            "bg-fixed bg-cover bg-center inline-flex overflow-auto max-w-full",
+            treeClasses,
+          )}
         >
           <TreeUl>
             <TreeLi>
-              <TreeNode>Emma Johnson</TreeNode>
+              <TreeNode className="bg-pink-500">
+                <div className="bg-red-500">Emma Johnson</div>
+              </TreeNode>
               <TreeUl>
                 <TreeLi>
                   <TreeNode>Liam A. Carter</TreeNode>
@@ -424,7 +503,9 @@ export default function Home() {
                   <TreeNode>Noah Alexander Smith</TreeNode>
                   <TreeUl>
                     <TreeLi>
-                      <TreeNode>Sophia Lee Martinez</TreeNode>
+                      <TreeNode className="font-bold text-cyan-100">
+                        Sophia Lee Martinez
+                      </TreeNode>
                       <TreeUl>
                         <TreeLi>
                           <TreeNode>Isabella Grace Nguyen</TreeNode>
@@ -483,7 +564,9 @@ export default function Home() {
                           <TreeNode>Chloe Elizabeth Scott</TreeNode>
                         </TreeLi>
                         <TreeLi>
-                          <TreeNode>Gabriel Isaac Foster</TreeNode>
+                          <TreeNode className="bg-emerald-500/20">
+                            Gabriel Isaac Foster
+                          </TreeNode>
                           <TreeUl>
                             <TreeLi>
                               <TreeNode>Natalie Joy Bennett</TreeNode>
@@ -505,7 +588,9 @@ export default function Home() {
                               <TreeNode>Olivia Jean Peters</TreeNode>
                               <TreeUl>
                                 <TreeLi>
-                                  <TreeNode>Margaret L. O&apos;Connor</TreeNode>
+                                  <TreeNode className="text-pink-200">
+                                    Margaret L. O&apos;Connor
+                                  </TreeNode>
                                 </TreeLi>
                               </TreeUl>
                             </TreeLi>

@@ -61,7 +61,7 @@
 .tree > ul ul > li:only-child > code::before {
   height: calc(var(--tree-seperator) * 2 + var(--tree-line-width));
 }
-.tree code {
+:where(.tree code) {
   border: var(--tree-line-width) var(--tree-card-border-style)
     var(--tree-card-color);
   border-radius: var(--tree-card-border-radius);

@@ -30,7 +30,50 @@ type SmartTreeProps = React.HTMLAttributes<HTMLDivElement> & {
   lineBorderStyle?: "solid" | "dashed" | "dotted";
   cardbackgroundColor?: string;
   cardBorderStyle?: "solid" | "dashed" | "dotted";
+  defaultListClasses?: string;
+  defaultItemClasses?: string;
+  defaultNodeClasses?: string;
 };
+
+function applyDefaultClasses(
+  children: React.ReactNode,
+  defaultListClasses?: string,
+  defaultItemClasses?: string,
+  defaultNodeClasses?: string,
+): React.ReactNode {
+  return React.Children.map(children, (child) => {
+    if (!React.isValidElement(child)) {
+      return child;
+    }
+
+    const element = child as React.ReactElement<{
+      className?: string;
+      children?: React.ReactNode;
+    }>;
+
+    const nextChildren = applyDefaultClasses(
+      element.props.children,
+      defaultListClasses,
+      defaultItemClasses,
+      defaultNodeClasses,
+    );
+
+    let nextClassName = element.props.className;
+
+    if (element.type === TreeUl) {
+      nextClassName = clsx(defaultListClasses, element.props.className);
+    } else if (element.type === TreeLi) {
+      nextClassName = clsx(defaultItemClasses, element.props.className);
+    } else if (element.type === TreeNode) {
+      nextClassName = clsx(defaultNodeClasses, element.props.className);
+    }
+
+    return React.cloneElement(element, {
+      className: nextClassName,
+      children: nextChildren,
+    });
+  });
+}
 
 export default function SmartTree({
   children,
@@ -45,12 +88,21 @@ export default function SmartTree({
   lineBorderStyle = "solid",
   cardbackgroundColor = "rgb(255 255 255 / 0.3)",
   cardBorderStyle = "solid",
+  defaultListClasses,
+  defaultItemClasses,
+  defaultNodeClasses,
   className,
   style,
   ...rest
 }: SmartTreeProps) {
   const treeRef = useRef<HTMLDivElement | null>(null); // No-op placeholder
   const { isLoading, lineWidthDpi } = useLineWidthDpi(lineWidth, treeRef);
+  const content = applyDefaultClasses(
+    children,
+    defaultListClasses,
+    defaultItemClasses,
+    defaultNodeClasses,
+  );
 
   return (
     <div
@@ -73,7 +125,7 @@ export default function SmartTree({
       }
       {...rest}
     >
-      {isLoading ? (loading ?? null) : (children ?? null)}
+      {isLoading ? (loading ?? null) : (content ?? null)}
     </div>
   );
 }

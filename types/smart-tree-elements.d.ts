@@ -16,6 +16,10 @@ type SmartTreeElementProps = React.DetailedHTMLProps<
   lineBorderStyle?: BorderStyle;
   cardbackgroundColor?: string;
   cardBorderStyle?: BorderStyle;
+  treeClasses?: string;
+  defaultListClasses?: string;
+  defaultItemClasses?: string;
+  defaultNodeClasses?: string;
 };
 
 declare module "react/jsx-runtime" {
