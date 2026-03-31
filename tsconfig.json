@@ -16,8 +16,8 @@
     "baseUrl": ".",
     "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
     "paths": {
-      "smart-tree": ["./src/index.ts"],
-      "smart-tree/*": ["./src/*"]
+      "hierarchy-diagram": ["./src/index.ts"],
+      "hierarchy-diagram/*": ["./src/*"]
     }
   },
   "include": [

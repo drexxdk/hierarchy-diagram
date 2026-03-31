@@ -11,7 +11,7 @@ export default defineConfig(({ command }) => ({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      "smart-tree": path.resolve(rootDir, "src/index.ts"),
+      "hierarchy-diagram": path.resolve(rootDir, "src/index.ts"),
     },
   },
   base: command === "build" ? "/hierarchy-diagram/" : "/",

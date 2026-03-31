@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Hierachy Diagram icon</title>
+  <desc id="desc">A white hierarchy diagram symbol on a blue rounded square.</desc>
+  <rect width="64" height="64" rx="18" fill="#0369A1"/>
+  <rect x="23" y="10" width="18" height="10" rx="3" fill="#fff"/>
+  <path d="M32 20V30" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M14 30H50" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M14 30V38" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 30V38" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M50 30V38" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <rect x="6" y="38" width="16" height="10" rx="3" fill="#fff"/>
+  <rect x="24" y="38" width="16" height="10" rx="3" fill="#fff"/>
+  <rect x="42" y="38" width="16" height="10" rx="3" fill="#fff"/>
+</svg>

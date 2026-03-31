@@ -20,7 +20,7 @@ The GitHub Pages demo is a simple Vite React page that mirrors the current inter
 ## Example
 
 ```tsx
-import HierarchyDiagram, { type HierarchyDiagramNode } from "smart-tree";
+import HierarchyDiagram, { type HierarchyDiagramNode } from "hierarchy-diagram";
 
 const data: HierarchyDiagramNode[] = [
   {
