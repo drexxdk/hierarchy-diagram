@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { useState } from "react";
-import HierarchyDiagram, { type HierarchyDiagramNode } from "@/src";
+import HierarchyDiagram, { type HierarchyDiagramNode } from "smart-tree";
 
 const demoData: HierarchyDiagramNode[] = [
   {
