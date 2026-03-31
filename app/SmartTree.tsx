@@ -7,319 +7,284 @@ import clsx from "clsx";
 
 const IS_DEVELOPMENT = process.env.NODE_ENV !== "production";
 
-export const TreeUl: React.FC<React.HTMLAttributes<HTMLUListElement>> = (
-  props,
-) => <ul {...props} />;
+export type SmartTreeBorderStyle = "solid" | "dashed" | "dotted";
 
-export const TreeLi: React.FC<React.LiHTMLAttributes<HTMLLIElement>> = (
-  props,
-) => <li {...props} />;
+export type SmartTreeLineOptions = {
+  color?: string;
+  width?: number;
+  radius?: number;
+  style?: SmartTreeBorderStyle;
+};
 
-export const TreeNode: React.FC<React.HTMLAttributes<HTMLElement>> = (
-  props,
-) => <code {...props} />;
+export type SmartTreeCardOptions = {
+  border?: boolean;
+  borderColor?: string;
+  borderWidth?: number;
+  borderRadius?: number;
+  borderStyle?: SmartTreeBorderStyle;
+  background?: string;
+  color?: string;
+  fontWeight?: React.CSSProperties["fontWeight"];
+};
 
-TreeUl.displayName = "TreeUl";
-TreeLi.displayName = "TreeLi";
-TreeNode.displayName = "TreeNode";
-
-type SmartTreeProps = React.HTMLAttributes<HTMLDivElement> & {
-  children?: React.ReactNode;
-  loading?: React.ReactNode;
-  lineWidth?: number;
-  lineColor?: string;
-  cardBorder?: boolean;
-  cardBorderColor?: string;
-  cardBorderWidth?: number;
-  cardBorderRadius?: number;
-  lineBorderRadius?: number;
-  seperator?: number;
+export type SmartTreeLayoutOptions = {
   padding?: number;
-  lineBorderStyle?: "solid" | "dashed" | "dotted";
-  cardBorderStyle?: "solid" | "dashed" | "dotted";
-  defaultCardClasses?: string;
+  separator?: number;
 };
 
-type NamedTreeComponent<Props> = React.ComponentType<Props> & {
-  displayName?: string;
-  name?: string;
+export type SmartTreeNode = {
+  id?: React.Key;
+  label: React.ReactNode;
+  children?: SmartTreeNode[];
+  className?: string;
+  card?: SmartTreeCardOptions;
 };
 
-function matchesTreeComponent<Props>(
-  type: string | React.JSXElementConstructor<Props>,
-  component: React.ComponentType<Props>,
-  displayName: string,
-) {
-  if (type === component) {
-    return true;
+export type SmartTreeRenderNodeArgs = {
+  node: SmartTreeNode;
+  path: string;
+  depth: number;
+  hasChildren: boolean;
+  isRoot: boolean;
+};
+
+export type SmartTreeProps = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "children"
+> & {
+  data: SmartTreeNode[];
+  loading?: React.ReactNode;
+  line?: SmartTreeLineOptions;
+  card?: SmartTreeCardOptions;
+  layout?: SmartTreeLayoutOptions;
+  nodeClassName?: string;
+  renderNode?: (args: SmartTreeRenderNodeArgs) => React.ReactNode;
+  validate?: boolean;
+};
+
+type TreeCssProperties = React.CSSProperties & Record<`--${string}`, string>;
+
+const DEFAULT_LINE: Required<SmartTreeLineOptions> = {
+  color: "#fff",
+  width: 2,
+  radius: 8,
+  style: "solid",
+};
+
+const DEFAULT_CARD = {
+  border: true,
+  borderColor: "#fff",
+  borderWidth: 2,
+  borderRadius: 8,
+  borderStyle: "solid",
+};
+
+const DEFAULT_LAYOUT: Required<SmartTreeLayoutOptions> = {
+  padding: 20,
+  separator: 20,
+};
+
+function assertValidTreeData(nodes: SmartTreeNode[], path = "data") {
+  if (!Array.isArray(nodes)) {
+    throw new Error(`SmartTree expects ${path} to be an array of nodes.`);
   }
 
-  if (typeof type === "function") {
-    const candidate = type as NamedTreeComponent<Props>;
-    return (
-      candidate.displayName === displayName || candidate.name === displayName
-    );
-  }
-
-  return false;
-}
-
-function isTreeUlElement(node: React.ReactNode) {
-  return (
-    React.isValidElement(node) &&
-    matchesTreeComponent(node.type, TreeUl, "TreeUl")
-  );
-}
-
-function isTreeLiElement(node: React.ReactNode) {
-  return (
-    React.isValidElement(node) &&
-    matchesTreeComponent(node.type, TreeLi, "TreeLi")
-  );
-}
-
-function isTreeNodeElement(node: React.ReactNode) {
-  return (
-    React.isValidElement(node) &&
-    matchesTreeComponent(node.type, TreeNode, "TreeNode")
-  );
-}
-
-function getElementName(node: React.ReactNode) {
-  if (!React.isValidElement(node)) {
-    if (typeof node === "string") {
-      return JSON.stringify(node);
-    }
-
-    return String(node);
-  }
-
-  if (node.type === React.Fragment) {
-    return "React.Fragment";
-  }
-
-  if (isTreeUlElement(node)) {
-    return "TreeUl";
-  }
-
-  if (isTreeLiElement(node)) {
-    return "TreeLi";
-  }
-
-  if (isTreeNodeElement(node)) {
-    return "TreeNode";
-  }
-
-  if (typeof node.type === "string") {
-    return `<${node.type}>`;
-  }
-
-  if (typeof node.type === "function") {
-    const component = node.type as React.ComponentType;
-    return component.displayName || component.name || "AnonymousComponent";
-  }
-
-  return "UnknownElement";
-}
-
-function flattenMeaningfulChildren(
-  children: React.ReactNode,
-): React.ReactNode[] {
-  const nodes: React.ReactNode[] = [];
-
-  React.Children.forEach(children, (child) => {
-    if (child == null || typeof child === "boolean") {
-      return;
-    }
-
-    if (typeof child === "string") {
-      if (child.trim() !== "") {
-        nodes.push(child);
-      }
-      return;
-    }
-
-    if (React.isValidElement(child) && child.type === React.Fragment) {
-      const fragment = child as React.ReactElement<{
-        children?: React.ReactNode;
-      }>;
-      nodes.push(...flattenMeaningfulChildren(fragment.props.children));
-      return;
-    }
-
-    nodes.push(child);
+  nodes.forEach((node, index) => {
+    validateTreeNode(node, `${path}[${index}]`);
   });
-
-  return nodes;
 }
 
-function assertValidTreeStructure(children: React.ReactNode) {
-  const rootChildren = flattenMeaningfulChildren(children);
-
-  if (rootChildren.length !== 1 || !isTreeUlElement(rootChildren[0])) {
-    const found =
-      rootChildren.length === 0
-        ? "nothing"
-        : rootChildren.map(getElementName).join(", ");
-    throw new Error(
-      `SmartTree requires exactly one root TreeUl child. Found ${found}.`,
-    );
+function validateTreeNode(node: SmartTreeNode, path: string) {
+  if (node == null || typeof node !== "object") {
+    throw new Error(`SmartTree expects ${path} to be an object.`);
   }
 
-  validateTreeUl(
-    rootChildren[0] as React.ReactElement<{ children?: React.ReactNode }>,
-    "SmartTree > TreeUl",
-  );
-}
-
-function validateTreeUl(
-  element: React.ReactElement<{ children?: React.ReactNode }>,
-  path: string,
-) {
-  const children = flattenMeaningfulChildren(element.props.children);
-
-  for (const child of children) {
-    if (!isTreeLiElement(child)) {
-      throw new Error(
-        `${path} only accepts TreeLi children. Found ${getElementName(child)}.`,
-      );
-    }
-
-    validateTreeLi(
-      child as React.ReactElement<{ children?: React.ReactNode }>,
-      `${path} > TreeLi`,
-    );
-  }
-}
-
-function validateTreeLi(
-  element: React.ReactElement<{ children?: React.ReactNode }>,
-  path: string,
-) {
-  const children = flattenMeaningfulChildren(element.props.children);
-
-  if (children.length === 0) {
-    throw new Error(`${path} requires a TreeNode child.`);
+  if (node.children != null && !Array.isArray(node.children)) {
+    throw new Error(`SmartTree expects ${path}.children to be an array.`);
   }
 
-  const [nodeChild, listChild, ...rest] = children;
-
-  if (!isTreeNodeElement(nodeChild)) {
-    throw new Error(
-      `${path} must start with a TreeNode child. Found ${getElementName(nodeChild)}.`,
-    );
-  }
-
-  if (listChild != null) {
-    if (!isTreeUlElement(listChild)) {
-      throw new Error(
-        `${path} may only contain an optional TreeUl after TreeNode. Found ${getElementName(listChild)}.`,
-      );
-    }
-
-    validateTreeUl(
-      listChild as React.ReactElement<{ children?: React.ReactNode }>,
-      `${path} > TreeUl`,
-    );
-  }
-
-  if (rest.length > 0) {
-    throw new Error(
-      `${path} only supports TreeNode followed by an optional TreeUl. Found extra children: ${rest
-        .map(getElementName)
-        .join(", ")}.`,
-    );
-  }
-}
-
-function applyDefaultClasses(
-  children: React.ReactNode,
-  defaultCardClasses?: string,
-): React.ReactNode {
-  return React.Children.map(children, (child) => {
-    if (!React.isValidElement(child)) {
-      return child;
-    }
-
-    const element = child as React.ReactElement<{
-      className?: string;
-      children?: React.ReactNode;
-    }>;
-
-    const nextChildren = applyDefaultClasses(
-      element.props.children,
-      defaultCardClasses,
-    );
-
-    let nextClassName = element.props.className;
-
-    if (matchesTreeComponent(element.type, TreeNode, "TreeNode")) {
-      nextClassName = clsx(defaultCardClasses, element.props.className);
-    }
-
-    return React.cloneElement(element, {
-      className: nextClassName,
-      children: nextChildren,
+  if (Array.isArray(node.children)) {
+    node.children.forEach((child, index) => {
+      validateTreeNode(child, `${path}.children[${index}]`);
     });
-  });
+  }
+}
+
+function createTreeStyle(
+  line: Required<SmartTreeLineOptions>,
+  card: typeof DEFAULT_CARD &
+    Omit<SmartTreeCardOptions, keyof typeof DEFAULT_CARD>,
+  layout: Required<SmartTreeLayoutOptions>,
+  lineWidthDpi: number,
+  style?: React.CSSProperties,
+) {
+  const treeStyle: TreeCssProperties = { ...(style ?? {}) };
+
+  treeStyle["--tree-line-color"] = line.color;
+  treeStyle["--tree-line-width"] = `${lineWidthDpi}px`;
+  treeStyle["--tree-line-border-radius"] = `${line.radius}px`;
+  treeStyle["--tree-line-border-style"] = line.style;
+  treeStyle["--tree-card-border-color"] = card.borderColor;
+  treeStyle["--tree-card-border-width"] = card.border
+    ? `${card.borderWidth}px`
+    : "0px";
+  treeStyle["--tree-card-border-radius"] = `${card.borderRadius}px`;
+  treeStyle["--tree-card-border-style"] = card.borderStyle;
+  treeStyle["--tree-padding"] = `${layout.padding}px`;
+  treeStyle["--tree-separator"] = `${layout.separator}px`;
+
+  return treeStyle;
+}
+
+function createNodeStyle(
+  baseCard: typeof DEFAULT_CARD &
+    Omit<SmartTreeCardOptions, keyof typeof DEFAULT_CARD>,
+  nodeCard: SmartTreeCardOptions | undefined,
+) {
+  if (
+    !nodeCard &&
+    baseCard.background == null &&
+    baseCard.color == null &&
+    baseCard.fontWeight == null
+  ) {
+    return undefined;
+  }
+
+  const nodeStyle: TreeCssProperties = {};
+  const resolvedCard = { ...baseCard, ...nodeCard };
+  const hasBorderOverride =
+    nodeCard?.border !== undefined || nodeCard?.borderWidth !== undefined;
+
+  if (hasBorderOverride) {
+    const borderWidth = nodeCard?.borderWidth ?? DEFAULT_CARD.borderWidth;
+    nodeStyle["--tree-node-border-width"] =
+      nodeCard?.border === false ? "0px" : `${borderWidth}px`;
+  }
+
+  if (nodeCard?.borderColor !== undefined) {
+    nodeStyle["--tree-node-border-color"] = nodeCard.borderColor;
+  }
+
+  if (nodeCard?.borderRadius !== undefined) {
+    nodeStyle["--tree-node-border-radius"] = `${nodeCard.borderRadius}px`;
+  }
+
+  if (nodeCard?.borderStyle !== undefined) {
+    nodeStyle["--tree-node-border-style"] = nodeCard.borderStyle;
+  }
+
+  if (resolvedCard.background !== undefined) {
+    nodeStyle.backgroundColor = resolvedCard.background;
+  }
+
+  if (resolvedCard.color !== undefined) {
+    nodeStyle.color = resolvedCard.color;
+  }
+
+  if (resolvedCard.fontWeight !== undefined) {
+    nodeStyle.fontWeight = resolvedCard.fontWeight;
+  }
+
+  return nodeStyle;
 }
 
 export default function SmartTree({
-  children,
+  data,
   loading,
-  lineWidth = 2,
-  lineColor = "#fff",
-  cardBorder = true,
-  cardBorderColor = "#fff",
-  cardBorderWidth = 2,
-  cardBorderRadius = 8,
-  lineBorderRadius = 8,
-  seperator = 20,
-  padding = 20,
-  lineBorderStyle = "solid",
-  cardBorderStyle = "solid",
-  defaultCardClasses,
+  line,
+  card,
+  layout,
+  nodeClassName,
+  renderNode,
+  validate = IS_DEVELOPMENT,
   className,
   style,
   ...rest
 }: SmartTreeProps) {
-  const treeRef = useRef<HTMLDivElement | null>(null); // No-op placeholder
-  const { isLoading, lineWidthDpi } = useLineWidthDpi(lineWidth, treeRef);
+  const treeRef = useRef<HTMLDivElement | null>(null);
+  const resolvedLine = { ...DEFAULT_LINE, ...line };
+  const resolvedCard = { ...DEFAULT_CARD, ...card };
+  const resolvedLayout = { ...DEFAULT_LAYOUT, ...layout };
+  const { isLoading, lineWidthDpi } = useLineWidthDpi(
+    resolvedLine.width,
+    treeRef,
+  );
 
-  if (IS_DEVELOPMENT && !isLoading) {
-    assertValidTreeStructure(children);
+  if (validate && !isLoading) {
+    assertValidTreeData(data);
   }
-
-  const content = applyDefaultClasses(children, defaultCardClasses);
 
   if (isLoading) {
     return <>{loading ?? null}</>;
+  }
+
+  const treeStyle = createTreeStyle(
+    resolvedLine,
+    resolvedCard,
+    resolvedLayout,
+    lineWidthDpi,
+    style,
+  );
+
+  function renderTreeNode(
+    node: SmartTreeNode,
+    depth: number,
+    isRoot: boolean,
+    path: string,
+  ): React.ReactNode {
+    const childNodes = node.children ?? [];
+    const hasChildren = childNodes.length > 0;
+    const nodeStyle = createNodeStyle(resolvedCard, node.card);
+    const nodeKey = node.id ?? path;
+    const nodeContent = renderNode
+      ? renderNode({ node, path, depth, hasChildren, isRoot })
+      : node.label;
+
+    return (
+      <div className={styles.treeItem} data-tree-item="" key={nodeKey}>
+        <div
+          className={clsx(styles.treeCard, nodeClassName, node.className)}
+          data-tree-card=""
+          style={nodeStyle}
+        >
+          {nodeContent}
+        </div>
+        {hasChildren
+          ? renderTreeList(childNodes, depth + 1, false, path)
+          : null}
+      </div>
+    );
+  }
+
+  function renderTreeList(
+    nodes: SmartTreeNode[],
+    depth: number,
+    isRoot: boolean,
+    parentPath: string,
+  ): React.ReactNode {
+    return (
+      <div
+        className={clsx(
+          styles.treeList,
+          isRoot ? styles.treeRootList : styles.treeListNested,
+        )}
+        data-tree-list=""
+      >
+        {nodes.map((node, index) =>
+          renderTreeNode(node, depth, isRoot, `${parentPath}.${index}`),
+        )}
+      </div>
+    );
   }
 
   return (
     <div
       className={clsx(styles.tree, className)}
       ref={treeRef}
-      style={
-        {
-          "--tree-line-color": lineColor,
-          "--tree-card-border-color": cardBorderColor,
-          "--tree-card-border-width": cardBorder
-            ? `${cardBorderWidth}px`
-            : "0px",
-          "--tree-card-border-radius": `${cardBorderRadius}px`,
-          "--tree-line-border-radius": `${lineBorderRadius}px`,
-          "--tree-seperator": `${seperator}px`,
-          "--tree-padding": `${padding}px`,
-          "--tree-line-width": `${lineWidthDpi}px`,
-          "--tree-line-border-style": lineBorderStyle,
-          "--tree-card-border-style": cardBorderStyle,
-          ...style,
-        } as React.CSSProperties
-      }
+      style={treeStyle}
       {...rest}
     >
-      {content ?? null}
+      {renderTreeList(data, 0, true, "root")}
     </div>
   );
 }

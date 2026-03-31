@@ -2,7 +2,138 @@
 
 import type { CSSProperties } from "react";
 import { useState } from "react";
-import SmartTree, { TreeUl, TreeLi, TreeNode } from "./SmartTree";
+import SmartTree, { type SmartTreeNode } from "./SmartTree";
+
+const demoData: SmartTreeNode[] = [
+  {
+    id: "emma",
+    label: "Emma Johnson",
+    className: "bg-pink-500",
+    children: [
+      {
+        id: "liam",
+        label: "Liam A. Carter",
+        children: [{ id: "olivia", label: "Olivia Marie Thompson" }],
+      },
+      {
+        id: "noah",
+        label: "Noah Alexander Smith",
+        children: [
+          {
+            id: "sophia",
+            label: "Sophia Lee Martinez",
+            className: "font-bold text-cyan-100",
+            children: [
+              { id: "isabella", label: "Isabella Grace Nguyen" },
+              { id: "mason", label: "Mason J. Reynolds" },
+            ],
+          },
+          {
+            id: "lucas",
+            label: "Lucas Benjamin Ortiz",
+            children: [
+              { id: "ava", label: "Ava Rose Kim" },
+              { id: "ethan", label: "Ethan Michael Brown" },
+              { id: "mia", label: "Mia Isabella Davis" },
+              { id: "jackson", label: "Jackson Thomas Wilson" },
+            ],
+          },
+          {
+            id: "charlotte",
+            label: "Charlotte Anne Lopez",
+            children: [
+              { id: "henry", label: "Henry Oliver Clark" },
+              {
+                id: "amelia",
+                label: "Amelia Victoria Wright",
+                children: [
+                  { id: "daniel", label: "Daniel Lee Parker" },
+                  { id: "harper", label: "Harper Noelle Moore" },
+                  { id: "benjamin", label: "Benjamin Cole Rivera" },
+                ],
+              },
+            ],
+          },
+          {
+            id: "evelyn",
+            label: "Evelyn Ruth Hughes",
+            children: [
+              { id: "samuel", label: "Samuel Patrick Young" },
+              { id: "chloe", label: "Chloe Elizabeth Scott" },
+              {
+                id: "gabriel",
+                label: "Gabriel Isaac Foster",
+                className: "bg-emerald-500/20",
+                card: { border: false },
+                children: [{ id: "natalie", label: "Natalie Joy Bennett" }],
+              },
+            ],
+          },
+          {
+            id: "matthew",
+            label: "Matthew Scott Hall",
+            children: [
+              {
+                id: "victoria",
+                label: "Victoria Lynn Adams",
+                children: [
+                  { id: "joshua", label: "Joshua David King" },
+                  {
+                    id: "olivia-peters",
+                    label: "Olivia Jean Peters",
+                    children: [
+                      {
+                        id: "margaret",
+                        label: "Margaret L. O'Connor",
+                        className: "text-pink-200",
+                      },
+                    ],
+                  },
+                  {
+                    id: "ryan",
+                    label: "Ryan Thomas Blake",
+                    children: [
+                      { id: "zoe", label: "Zoe Camille Brooks" },
+                      {
+                        id: "anthony",
+                        label: "Anthony R. Silva",
+                        children: [
+                          {
+                            id: "sophia-barrett",
+                            label: "Sophia Lynn Barrett",
+                          },
+                          { id: "william", label: "William H. Price" },
+                          {
+                            id: "grace",
+                            label: "Grace Emily Ford",
+                            children: [
+                              { id: "jacob", label: "Jacob Aiden Knight" },
+                            ],
+                          },
+                          { id: "nora", label: "Nora Quinn Ellis" },
+                        ],
+                      },
+                      { id: "leah", label: "Leah Morgan Ortiz" },
+                    ],
+                  },
+                  {
+                    id: "eric",
+                    label: "Eric Daniel Hayes",
+                    children: [
+                      { id: "anna", label: "Anna K. Reed" },
+                      { id: "peter", label: "Peter James Cole" },
+                      { id: "ruby", label: "Ruby Claire Stone" },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];
 
 export default function Home() {
   const [lineWidth, setLineWidth] = useState<number>(2);
@@ -12,9 +143,9 @@ export default function Home() {
   const [cardBorderWidth, setCardBorderWidth] = useState<number>(2);
   const [cardBorderRadius, setCardBorderRadius] = useState<number>(8);
   const [lineBorderRadius, setLineBorderRadius] = useState<number>(8);
-  const [seperator, setSeperator] = useState<number>(20);
+  const [separator, setSeparator] = useState<number>(20);
   const [padding, setPadding] = useState<number>(20);
-  const [defaultCardClasses, setDefaultCardClasses] = useState<string>("");
+  const [defaultNodeClassName, setDefaultNodeClassName] = useState<string>("");
   const [lineBorderStyle, setLineBorderStyle] = useState<
     "solid" | "dashed" | "dotted"
   >("solid");
@@ -113,9 +244,9 @@ export default function Home() {
                   <td className="p-2">
                     <input
                       type="text"
-                      value={defaultCardClasses}
-                      onChange={(e) => setDefaultCardClasses(e.target.value)}
-                      name="default-card-classes"
+                      value={defaultNodeClassName}
+                      onChange={(e) => setDefaultNodeClassName(e.target.value)}
+                      name="default-node-class-name"
                       placeholder="bg-white/20 text-white"
                       className="w-full min-w-72 rounded border border-white/20 bg-black/20 px-3 py-2 text-sm text-white"
                     />
@@ -324,16 +455,16 @@ export default function Home() {
                 </tr>
                 <tr>
                   <th className="p-2">
-                    <label htmlFor="tree-seperator">Seperator:</label>
+                    <label htmlFor="tree-separator">Separator:</label>
                   </th>
                   <td className="p-2">
                     <input
                       type="range"
                       min={0}
                       max={100}
-                      value={seperator}
-                      onChange={(e) => setSeperator(Number(e.target.value))}
-                      name="tree-seperator"
+                      value={separator}
+                      onChange={(e) => setSeparator(Number(e.target.value))}
+                      name="tree-separator"
                     />
                   </td>
                 </tr>
@@ -346,24 +477,38 @@ export default function Home() {
         <div className="text-center grid gap-1">
           <h2 className="text-2xl">SmartTree</h2>
           <p className="text-sm text-white/70">
-            This is the supported React implementation with class-based node
-            customization and strict development-time structure validation.
+            This is the data-driven React implementation with per-node card
+            overrides and an optional render override for node content.
           </p>
         </div>
         <SmartTree
-          lineWidth={lineWidth}
-          lineColor={lineColor}
+          data={demoData}
           loading={<div className="tree-loading">Loading...</div>}
-          cardBorder={cardBorder}
-          cardBorderColor={cardBorderColor}
-          cardBorderWidth={cardBorderWidth}
-          cardBorderRadius={cardBorderRadius}
-          lineBorderRadius={lineBorderRadius}
-          seperator={seperator}
-          padding={padding}
-          lineBorderStyle={lineBorderStyle}
-          cardBorderStyle={cardBorderStyle}
-          defaultCardClasses={defaultCardClasses}
+          line={{
+            width: lineWidth,
+            color: lineColor,
+            radius: lineBorderRadius,
+            style: lineBorderStyle,
+          }}
+          card={{
+            border: cardBorder,
+            borderColor: cardBorderColor,
+            borderWidth: cardBorderWidth,
+            borderRadius: cardBorderRadius,
+            borderStyle: cardBorderStyle,
+          }}
+          layout={{
+            padding,
+            separator,
+          }}
+          nodeClassName={defaultNodeClassName}
+          renderNode={({ node }) => {
+            if (node.id === "emma") {
+              return <div className="bg-red-500">{node.label}</div>;
+            }
+
+            return node.label;
+          }}
           style={
             {
               backgroundImage:
@@ -371,175 +516,7 @@ export default function Home() {
             } as CSSProperties
           }
           className="bg-fixed bg-cover bg-center inline-flex overflow-auto max-w-full"
-        >
-          <TreeUl>
-            <TreeLi>
-              <TreeNode className="bg-pink-500">
-                <div className="bg-red-500">Emma Johnson</div>
-              </TreeNode>
-              <TreeUl>
-                <TreeLi>
-                  <TreeNode>Liam A. Carter</TreeNode>
-                  <TreeUl>
-                    <TreeLi>
-                      <TreeNode>Olivia Marie Thompson</TreeNode>
-                    </TreeLi>
-                  </TreeUl>
-                </TreeLi>
-                <TreeLi>
-                  <TreeNode>Noah Alexander Smith</TreeNode>
-                  <TreeUl>
-                    <TreeLi>
-                      <TreeNode className="font-bold text-cyan-100">
-                        Sophia Lee Martinez
-                      </TreeNode>
-                      <TreeUl>
-                        <TreeLi>
-                          <TreeNode>Isabella Grace Nguyen</TreeNode>
-                        </TreeLi>
-                        <TreeLi>
-                          <TreeNode>Mason J. Reynolds</TreeNode>
-                        </TreeLi>
-                      </TreeUl>
-                    </TreeLi>
-                    <TreeLi>
-                      <TreeNode>Lucas Benjamin Ortiz</TreeNode>
-                      <TreeUl>
-                        <TreeLi>
-                          <TreeNode>Ava Rose Kim</TreeNode>
-                        </TreeLi>
-                        <TreeLi>
-                          <TreeNode>Ethan Michael Brown</TreeNode>
-                        </TreeLi>
-                        <TreeLi>
-                          <TreeNode>Mia Isabella Davis</TreeNode>
-                        </TreeLi>
-                        <TreeLi>
-                          <TreeNode>Jackson Thomas Wilson</TreeNode>
-                        </TreeLi>
-                      </TreeUl>
-                    </TreeLi>
-                    <TreeLi>
-                      <TreeNode>Charlotte Anne Lopez</TreeNode>
-                      <TreeUl>
-                        <TreeLi>
-                          <TreeNode>Henry Oliver Clark</TreeNode>
-                        </TreeLi>
-                        <TreeLi>
-                          <TreeNode>Amelia Victoria Wright</TreeNode>
-                          <TreeUl>
-                            <TreeLi>
-                              <TreeNode>Daniel Lee Parker</TreeNode>
-                            </TreeLi>
-                            <TreeLi>
-                              <TreeNode>Harper Noelle Moore</TreeNode>
-                            </TreeLi>
-                            <TreeLi>
-                              <TreeNode>Benjamin Cole Rivera</TreeNode>
-                            </TreeLi>
-                          </TreeUl>
-                        </TreeLi>
-                      </TreeUl>
-                    </TreeLi>
-                    <TreeLi>
-                      <TreeNode>Evelyn Ruth Hughes</TreeNode>
-                      <TreeUl>
-                        <TreeLi>
-                          <TreeNode>Samuel Patrick Young</TreeNode>
-                        </TreeLi>
-                        <TreeLi>
-                          <TreeNode>Chloe Elizabeth Scott</TreeNode>
-                        </TreeLi>
-                        <TreeLi>
-                          <TreeNode className="bg-emerald-500/20">
-                            Gabriel Isaac Foster
-                          </TreeNode>
-                          <TreeUl>
-                            <TreeLi>
-                              <TreeNode>Natalie Joy Bennett</TreeNode>
-                            </TreeLi>
-                          </TreeUl>
-                        </TreeLi>
-                      </TreeUl>
-                    </TreeLi>
-                    <TreeLi>
-                      <TreeNode>Matthew Scott Hall</TreeNode>
-                      <TreeUl>
-                        <TreeLi>
-                          <TreeNode>Victoria Lynn Adams</TreeNode>
-                          <TreeUl>
-                            <TreeLi>
-                              <TreeNode>Joshua David King</TreeNode>
-                            </TreeLi>
-                            <TreeLi>
-                              <TreeNode>Olivia Jean Peters</TreeNode>
-                              <TreeUl>
-                                <TreeLi>
-                                  <TreeNode className="text-pink-200">
-                                    Margaret L. O&apos;Connor
-                                  </TreeNode>
-                                </TreeLi>
-                              </TreeUl>
-                            </TreeLi>
-                            <TreeLi>
-                              <TreeNode>Ryan Thomas Blake</TreeNode>
-                              <TreeUl>
-                                <TreeLi>
-                                  <TreeNode>Zoe Camille Brooks</TreeNode>
-                                </TreeLi>
-                                <TreeLi>
-                                  <TreeNode>Anthony R. Silva</TreeNode>
-                                  <TreeUl>
-                                    <TreeLi>
-                                      <TreeNode>Sophia Lynn Barrett</TreeNode>
-                                    </TreeLi>
-                                    <TreeLi>
-                                      <TreeNode>William H. Price</TreeNode>
-                                    </TreeLi>
-                                    <TreeLi>
-                                      <TreeNode>Grace Emily Ford</TreeNode>
-                                      <TreeUl>
-                                        <TreeLi>
-                                          <TreeNode>
-                                            Jacob Aiden Knight
-                                          </TreeNode>
-                                        </TreeLi>
-                                      </TreeUl>
-                                    </TreeLi>
-                                    <TreeLi>
-                                      <TreeNode>Nora Quinn Ellis</TreeNode>
-                                    </TreeLi>
-                                  </TreeUl>
-                                </TreeLi>
-                                <TreeLi>
-                                  <TreeNode>Leah Morgan Ortiz</TreeNode>
-                                </TreeLi>
-                              </TreeUl>
-                            </TreeLi>
-                            <TreeLi>
-                              <TreeNode>Eric Daniel Hayes</TreeNode>
-                              <TreeUl>
-                                <TreeLi>
-                                  <TreeNode>Anna K. Reed</TreeNode>
-                                </TreeLi>
-                                <TreeLi>
-                                  <TreeNode>Peter James Cole</TreeNode>
-                                </TreeLi>
-                                <TreeLi>
-                                  <TreeNode>Ruby Claire Stone</TreeNode>
-                                </TreeLi>
-                              </TreeUl>
-                            </TreeLi>
-                          </TreeUl>
-                        </TreeLi>
-                      </TreeUl>
-                    </TreeLi>
-                  </TreeUl>
-                </TreeLi>
-              </TreeUl>
-            </TreeLi>
-          </TreeUl>
-        </SmartTree>
+        />
       </section>
     </>
   );
