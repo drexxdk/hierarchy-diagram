@@ -1,31 +1,20 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import js from "@eslint/js";
+import globals from "globals";
+import tseslint from "typescript-eslint";
 
-const eslintConfig = defineConfig([
+export default tseslint.config(
   {
-    settings: {
-      next: {
-        rootDir: "apps/demo",
+    ignores: ["dist/**", "demo/dist/**", "node_modules/**", ".next/**"],
+  },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  {
+    files: ["**/*.{ts,tsx,mts}"],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node,
       },
     },
   },
-  ...nextVitals,
-  ...nextTs,
-  {
-    files: ["packages/**/*.{js,jsx,ts,tsx}"],
-    rules: {
-      "@next/next/no-html-link-for-pages": "off",
-    },
-  },
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    "**/.next/**",
-    "**/out/**",
-    "**/build/**",
-    "**/next-env.d.ts",
-  ]),
-]);
-
-export default eslintConfig;
+);
