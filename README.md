@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HierarchyDiagram
 
-## Getting Started
+HierarchyDiagram is a data-driven React component for rendering organizational charts, family trees, and other nested hierarchy diagrams without exposing internal list markup.
 
-First, run the development server:
+## Why This API
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Consumers pass nested data instead of composing structural child components.
+- Internal markup is package-owned, so global `ul` and `li` styles do not affect the diagram.
+- Shared tree styling is controlled through `line`, `card`, and `layout` props.
+- Per-node overrides stay explicit through `className` and `card` on each node.
+- `renderNode` gives full control over node content without giving up the built-in tree layout.
+
+## Example
+
+```tsx
+import HierarchyDiagram, { type HierarchyDiagramNode } from "smart-tree";
+
+const data: HierarchyDiagramNode[] = [
+  {
+    label: "Emma Johnson",
+    className: "bg-pink-500 text-white",
+    children: [
+      {
+        label: "Noah Alexander Smith",
+        children: [{ label: "Sophia Lee Martinez" }],
+      },
+    ],
+  },
+];
+
+export function Example() {
+  return (
+    <HierarchyDiagram
+      data={data}
+      line={{ color: "#d1d5db", width: 2, radius: 12 }}
+      card={{ border: true, borderColor: "#e5e7eb", borderRadius: 12 }}
+      layout={{ padding: 24, separator: 20 }}
+      nodeClassName="bg-white text-slate-900"
+      renderNode={({ node, path }) =>
+        path === "root.0" ? <strong>{node.label}</strong> : node.label
+      }
+    />
+  );
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## API
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### `data`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+An array of nested `HierarchyDiagramNode` objects. Each node supports:
 
-## Learn More
+- `id?`: optional explicit React key
+- `label`: node content
+- `children?`: nested child nodes
+- `className?`: per-node class override
+- `card?`: per-node card style override
 
-To learn more about Next.js, take a look at the following resources:
+### `line`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Controls connector appearance.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `color?`
+- `width?`
+- `radius?`
+- `style?`: `solid | dashed | dotted`
 
-## Deploy on Vercel
+### `card`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Controls the default node card appearance.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `border?`
+- `borderColor?`
+- `borderWidth?`
+- `borderRadius?`
+- `borderStyle?`
+- `background?`
+- `color?`
+- `fontWeight?`
+
+### `layout`
+
+Controls diagram spacing.
+
+- `padding?`
+- `separator?`
+
+### `renderNode`
+
+Optional callback for replacing the default node content. The callback receives:
+
+- `node`
+- `path`
+- `depth`
+- `hasChildren`
+- `isRoot`
+
+### `validateData`
+
+Optional runtime validation for the incoming `data` structure.
+
+Use `validateData` when:
+
+- data comes from an API, CMS, or database response
+- the package is consumed from plain JavaScript
+- you want a clear early error when `children` is malformed
+
+Skip `validateData` when:
+
+- your data is already strongly typed in TypeScript
+- you want the package to do no extra runtime checks
+
+`validateData` only validates the recursive shape of the tree data. It does not sanitize or inspect rendered React content.
+
+### `validate`
+
+Legacy alias for `validateData`. Prefer `validateData` in new code.
+
+## Development
+
+Run the local demo app with:
+
+```bash
+yarn dev
+```
+
+Validate the workspace with:
+
+```bash
+yarn lint
+yarn build
+```

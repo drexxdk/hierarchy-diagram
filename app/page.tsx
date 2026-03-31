@@ -2,127 +2,105 @@
 
 import type { CSSProperties } from "react";
 import { useState } from "react";
-import SmartTree, { type SmartTreeNode } from "./SmartTree";
+import HierarchyDiagram, { type HierarchyDiagramNode } from "@/src";
 
-const demoData: SmartTreeNode[] = [
+const demoData: HierarchyDiagramNode[] = [
   {
-    id: "emma",
     label: "Emma Johnson",
     className: "bg-pink-500",
     children: [
       {
-        id: "liam",
         label: "Liam A. Carter",
-        children: [{ id: "olivia", label: "Olivia Marie Thompson" }],
+        children: [{ label: "Olivia Marie Thompson" }],
       },
       {
-        id: "noah",
         label: "Noah Alexander Smith",
         children: [
           {
-            id: "sophia",
             label: "Sophia Lee Martinez",
             className: "font-bold text-cyan-100",
             children: [
-              { id: "isabella", label: "Isabella Grace Nguyen" },
-              { id: "mason", label: "Mason J. Reynolds" },
+              { label: "Isabella Grace Nguyen" },
+              { label: "Mason J. Reynolds" },
             ],
           },
           {
-            id: "lucas",
             label: "Lucas Benjamin Ortiz",
             children: [
-              { id: "ava", label: "Ava Rose Kim" },
-              { id: "ethan", label: "Ethan Michael Brown" },
-              { id: "mia", label: "Mia Isabella Davis" },
-              { id: "jackson", label: "Jackson Thomas Wilson" },
+              { label: "Ava Rose Kim" },
+              { label: "Ethan Michael Brown" },
+              { label: "Mia Isabella Davis" },
+              { label: "Jackson Thomas Wilson" },
             ],
           },
           {
-            id: "charlotte",
             label: "Charlotte Anne Lopez",
             children: [
-              { id: "henry", label: "Henry Oliver Clark" },
+              { label: "Henry Oliver Clark" },
               {
-                id: "amelia",
                 label: "Amelia Victoria Wright",
                 children: [
-                  { id: "daniel", label: "Daniel Lee Parker" },
-                  { id: "harper", label: "Harper Noelle Moore" },
-                  { id: "benjamin", label: "Benjamin Cole Rivera" },
+                  { label: "Daniel Lee Parker" },
+                  { label: "Harper Noelle Moore" },
+                  { label: "Benjamin Cole Rivera" },
                 ],
               },
             ],
           },
           {
-            id: "evelyn",
             label: "Evelyn Ruth Hughes",
             children: [
-              { id: "samuel", label: "Samuel Patrick Young" },
-              { id: "chloe", label: "Chloe Elizabeth Scott" },
+              { label: "Samuel Patrick Young" },
+              { label: "Chloe Elizabeth Scott" },
               {
-                id: "gabriel",
                 label: "Gabriel Isaac Foster",
                 className: "bg-emerald-500/20",
                 card: { border: false },
-                children: [{ id: "natalie", label: "Natalie Joy Bennett" }],
+                children: [{ label: "Natalie Joy Bennett" }],
               },
             ],
           },
           {
-            id: "matthew",
             label: "Matthew Scott Hall",
             children: [
               {
-                id: "victoria",
                 label: "Victoria Lynn Adams",
                 children: [
-                  { id: "joshua", label: "Joshua David King" },
+                  { label: "Joshua David King" },
                   {
-                    id: "olivia-peters",
                     label: "Olivia Jean Peters",
                     children: [
                       {
-                        id: "margaret",
                         label: "Margaret L. O'Connor",
                         className: "text-pink-200",
                       },
                     ],
                   },
                   {
-                    id: "ryan",
                     label: "Ryan Thomas Blake",
                     children: [
-                      { id: "zoe", label: "Zoe Camille Brooks" },
+                      { label: "Zoe Camille Brooks" },
                       {
-                        id: "anthony",
                         label: "Anthony R. Silva",
                         children: [
+                          { label: "Sophia Lynn Barrett" },
+                          { label: "William H. Price" },
                           {
-                            id: "sophia-barrett",
-                            label: "Sophia Lynn Barrett",
-                          },
-                          { id: "william", label: "William H. Price" },
-                          {
-                            id: "grace",
                             label: "Grace Emily Ford",
-                            children: [
-                              { id: "jacob", label: "Jacob Aiden Knight" },
-                            ],
+                            children: [{ label: "Jacob Aiden Knight" }],
                           },
-                          { id: "nora", label: "Nora Quinn Ellis" },
+                          { label: "Nora Quinn Ellis" },
                         ],
                       },
-                      { id: "leah", label: "Leah Morgan Ortiz" },
+                      { label: "Leah Morgan Ortiz" },
                     ],
                   },
                   {
-                    id: "eric",
                     label: "Eric Daniel Hayes",
                     children: [
-                      { id: "anna", label: "Anna K. Reed" },
-                      { id: "peter", label: "Peter James Cole" },
-                      { id: "ruby", label: "Ruby Claire Stone" },
+                      { label: "Anna K. Reed" },
+                      { label: "Peter James Cole" },
+                      { label: "Ruby Claire Stone" },
                     ],
                   },
                 ],
@@ -475,13 +453,14 @@ export default function Home() {
       </div>
       <section className="grid gap-4 text-white">
         <div className="text-center grid gap-1">
-          <h2 className="text-2xl">SmartTree</h2>
+          <h2 className="text-2xl">HierarchyDiagram</h2>
           <p className="text-sm text-white/70">
-            This is the data-driven React implementation with per-node card
-            overrides and an optional render override for node content.
+            This is the package-facing React implementation with explicit tree
+            styling props, per-node card overrides, and an optional render
+            override for node content.
           </p>
         </div>
-        <SmartTree
+        <HierarchyDiagram
           data={demoData}
           loading={<div className="tree-loading">Loading...</div>}
           line={{
@@ -502,8 +481,8 @@ export default function Home() {
             separator,
           }}
           nodeClassName={defaultNodeClassName}
-          renderNode={({ node }) => {
-            if (node.id === "emma") {
+          renderNode={({ node, path }) => {
+            if (path === "root.0") {
               return <div className="bg-red-500">{node.label}</div>;
             }
 
