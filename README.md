@@ -23,31 +23,31 @@ The GitHub Pages demo is a simple Vite React page that mirrors the current inter
 import HierarchyDiagram, { type HierarchyDiagramNode } from "smart-tree";
 
 const data: HierarchyDiagramNode[] = [
-	{
-		label: "Emma Johnson",
-		className: "bg-pink-500 text-white",
-		children: [
-			{
-				label: "Noah Alexander Smith",
-				children: [{ label: "Sophia Lee Martinez" }],
-			},
-		],
-	},
+  {
+    label: "Emma Johnson",
+    className: "bg-pink-500 text-white",
+    children: [
+      {
+        label: "Noah Alexander Smith",
+        children: [{ label: "Sophia Lee Martinez" }],
+      },
+    ],
+  },
 ];
 
 export function Example() {
-	return (
-		<HierarchyDiagram
-			data={data}
-			line={{ color: "#d1d5db", width: 2, radius: 12 }}
-			card={{ border: true, borderColor: "#e5e7eb", borderRadius: 12 }}
-			layout={{ padding: 24, separator: 20 }}
-			nodeClassName="bg-white text-slate-900"
-			renderNode={({ node, path }) =>
-				path === "root.0" ? <strong>{node.label}</strong> : node.label
-			}
-		/>
-	);
+  return (
+    <HierarchyDiagram
+      data={data}
+      line={{ color: "#d1d5db", width: 2, radius: 12 }}
+      card={{ border: true, borderColor: "#e5e7eb", borderRadius: 12 }}
+      layout={{ padding: 24, separator: 20 }}
+      nodeClassName="bg-white text-slate-900"
+      renderNode={({ node, path }) =>
+        path === "root.0" ? <strong>{node.label}</strong> : node.label
+      }
+    />
+  );
 }
 ```
 

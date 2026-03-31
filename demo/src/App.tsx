@@ -155,7 +155,9 @@ export default function App() {
                       <input
                         type="checkbox"
                         checked={cardBorder}
-                        onChange={(event) => setCardBorder(event.target.checked)}
+                        onChange={(event) =>
+                          setCardBorder(event.target.checked)
+                        }
                         name="card-border-enabled"
                       />
                       <span>Show node border</span>
@@ -170,7 +172,9 @@ export default function App() {
                     <input
                       type="color"
                       value={cardBorderColor}
-                      onChange={(event) => setCardBorderColor(event.target.value)}
+                      onChange={(event) =>
+                        setCardBorderColor(event.target.value)
+                      }
                       name="card-border-color"
                       disabled={!cardBorder}
                     />
@@ -213,13 +217,17 @@ export default function App() {
                 </tr>
                 <tr>
                   <th className="p-2">
-                    <label htmlFor="default-node-classes">Default card classes:</label>
+                    <label htmlFor="default-node-classes">
+                      Default card classes:
+                    </label>
                   </th>
                   <td className="p-2">
                     <input
                       type="text"
                       value={defaultNodeClassName}
-                      onChange={(event) => setDefaultNodeClassName(event.target.value)}
+                      onChange={(event) =>
+                        setDefaultNodeClassName(event.target.value)
+                      }
                       name="default-node-class-name"
                       placeholder="bg-white/20 text-white"
                       className="w-full min-w-72 rounded border border-white/20 bg-black/20 px-3 py-2 text-sm text-white"
@@ -233,7 +241,10 @@ export default function App() {
                   <td className="p-2">
                     <div className="inline-flex flex-wrap items-center gap-4">
                       {(["solid", "dashed", "dotted"] as const).map((value) => (
-                        <div className="inline-flex items-center gap-2" key={value}>
+                        <div
+                          className="inline-flex items-center gap-2"
+                          key={value}
+                        >
                           <input
                             type="radio"
                             id={`card-${value}`}
@@ -241,7 +252,9 @@ export default function App() {
                             value={value}
                             checked={cardBorderStyle === value}
                             onChange={(event) =>
-                              setCardBorderStyle(event.target.value as typeof value)
+                              setCardBorderStyle(
+                                event.target.value as typeof value,
+                              )
                             }
                             disabled={!cardBorder}
                           />
@@ -304,7 +317,10 @@ export default function App() {
                   <td className="p-2">
                     <div className="inline-flex flex-wrap items-center gap-4">
                       {(["solid", "dashed", "dotted"] as const).map((value) => (
-                        <div className="inline-flex items-center gap-2" key={value}>
+                        <div
+                          className="inline-flex items-center gap-2"
+                          key={value}
+                        >
                           <input
                             type="radio"
                             id={`line-${value}`}
@@ -312,7 +328,9 @@ export default function App() {
                             value={value}
                             checked={lineBorderStyle === value}
                             onChange={(event) =>
-                              setLineBorderStyle(event.target.value as typeof value)
+                              setLineBorderStyle(
+                                event.target.value as typeof value,
+                              )
                             }
                           />
                           <label htmlFor={`line-${value}`}>
@@ -333,7 +351,9 @@ export default function App() {
                       min={1}
                       max={20}
                       value={lineWidth}
-                      onChange={(event) => setLineWidth(Number(event.target.value))}
+                      onChange={(event) =>
+                        setLineWidth(Number(event.target.value))
+                      }
                       name="line-width"
                     />
                   </td>
@@ -362,7 +382,9 @@ export default function App() {
                       min={0}
                       max={100}
                       value={padding}
-                      onChange={(event) => setPadding(Number(event.target.value))}
+                      onChange={(event) =>
+                        setPadding(Number(event.target.value))
+                      }
                     />
                   </td>
                 </tr>
@@ -376,7 +398,9 @@ export default function App() {
                       min={0}
                       max={100}
                       value={separator}
-                      onChange={(event) => setSeparator(Number(event.target.value))}
+                      onChange={(event) =>
+                        setSeparator(Number(event.target.value))
+                      }
                       name="tree-separator"
                     />
                   </td>
