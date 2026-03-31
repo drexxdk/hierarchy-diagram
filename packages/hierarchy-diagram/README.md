@@ -115,3 +115,17 @@ Skip `validateData` when:
 ### `validate`
 
 Legacy alias for `validateData`. Prefer `validateData` in new code.
+
+## Development
+
+Run the package test suite from the workspace root with:
+
+```bash
+yarn test
+```
+
+Build the publishable package output with:
+
+```bash
+yarn workspace smart-tree build
+```

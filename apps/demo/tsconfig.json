@@ -7,7 +7,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "smart-tree": ["../../packages/hierarchy-diagram/src/index.ts"],
+      "smart-tree/*": ["../../packages/hierarchy-diagram/src/*"]
     }
   },
   "include": [

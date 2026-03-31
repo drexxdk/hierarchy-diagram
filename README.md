@@ -18,7 +18,10 @@ Validate the workspace:
 ```bash
 yarn lint
 yarn build
+yarn test
 ```
+
+`yarn build` now builds the `smart-tree` package into `packages/hierarchy-diagram/dist` before building the demo app.
 
 ## Package Docs
 
