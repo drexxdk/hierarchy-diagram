@@ -1,6 +1,6 @@
 {
   "name": "hierarchy-diagram",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Data-driven React hierarchy diagram component",
   "license": "MIT",
   "keywords": [
@@ -51,9 +51,7 @@
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   },
-  "dependencies": {
-    "clsx": "^2.1.1"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@eslint/js": "^9.25.1",
     "@tailwindcss/vite": "^4.1.4",

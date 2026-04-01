@@ -1,6 +1,5 @@
 "use client";
 
-import clsx from "clsx";
 import React, { useRef } from "react";
 import useLineWidthDpi from "./useLineWidthDpi";
 import styles from "./tree.module.css";
@@ -97,6 +96,12 @@ const DEFAULT_LAYOUT: Required<HierarchyDiagramLayoutOptions> = {
   padding: 20,
   separator: 20,
 };
+
+function joinClassNames(
+  ...classNames: Array<string | false | null | undefined>
+) {
+  return classNames.filter(Boolean).join(" ");
+}
 
 // Runtime validation stays shallow on purpose: it only verifies the recursive
 // data shape, not the renderable content of each label.
@@ -275,7 +280,11 @@ export default function HierarchyDiagram({
     return (
       <div className={styles.treeItem} data-tree-item="" key={nodeKey}>
         <div
-          className={clsx(styles.treeCard, nodeClassName, node.className)}
+          className={joinClassNames(
+            styles.treeCard,
+            nodeClassName,
+            node.className,
+          )}
           data-tree-card=""
           style={nodeStyle}
         >
@@ -298,7 +307,7 @@ export default function HierarchyDiagram({
   ): React.ReactNode {
     return (
       <div
-        className={clsx(
+        className={joinClassNames(
           styles.treeList,
           isRoot ? styles.treeRootList : styles.treeListNested,
         )}
@@ -313,7 +322,7 @@ export default function HierarchyDiagram({
 
   return (
     <div
-      className={clsx(styles.tree, className)}
+      className={joinClassNames(styles.tree, className)}
       ref={diagramRef}
       style={diagramStyle}
       {...rest}
