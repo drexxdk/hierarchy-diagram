@@ -1,6 +1,21 @@
-# HierarchyDiagram
+# Hierarchy Diagram
 
-HierarchyDiagram is a data-driven React component for rendering organizational charts, family trees, and other nested hierarchy diagrams without exposing internal list markup.
+Hierarchy Diagram is a data-driven React component for rendering organizational charts, family trees, and other nested hierarchy diagrams without exposing internal list markup.
+
+## Installation
+
+```bash
+npm install hierarchy-diagram
+# or
+yarn add hierarchy-diagram
+# or
+pnpm add hierarchy-diagram
+```
+
+Peer dependencies:
+
+- React 18+
+- React DOM 18+
 
 ## Demo
 
@@ -39,6 +54,7 @@ export function Example() {
   return (
     <HierarchyDiagram
       data={data}
+      loading={<div>Loading hierarchy...</div>}
       line={{ color: "#d1d5db", width: 2, radius: 12 }}
       card={{ border: true, borderColor: "#e5e7eb", borderRadius: 12 }}
       layout={{ padding: 24, separator: 20 }}
@@ -50,6 +66,25 @@ export function Example() {
   );
 }
 ```
+
+## Compatibility
+
+- Package runtime: React 18+
+- Development environment: Node.js 20+
+- Output format: ESM
+
+## Styling
+
+- The package ships its own CSS module. There is no global stylesheet to import.
+- Shared connector and card visuals are controlled through the `line`, `card`, and `layout` props.
+- Per-node styling stays explicit through `className` and `card` on each node.
+- Wide hierarchies naturally overflow horizontally. Wrap the component in a scroll container when your layout needs to support narrower viewports.
+
+## Accessibility notes
+
+- The component renders package-owned `div` structure for layout stability and style isolation.
+- It does not currently provide tree-specific keyboard navigation or ARIA tree semantics.
+- If your product requires richer assistive technology support, supply accessible content inside `renderNode` and validate the result in your application context.
 
 ## API
 
@@ -92,6 +127,14 @@ Controls diagram spacing.
 - `padding?`
 - `separator?`
 
+### `loading`
+
+Optional placeholder content while the component resolves the device-pixel-optimized connector width on the client.
+
+### `nodeClassName`
+
+Applies the same className to every rendered node card.
+
 ### `renderNode`
 
 Optional callback for replacing the default node content. The callback receives:
@@ -122,6 +165,10 @@ Skip `validateData` when:
 ### `validate`
 
 Legacy alias for `validateData`. Prefer `validateData` in new code.
+
+### Wrapper `div` props
+
+Standard `HTMLAttributes<HTMLDivElement>` such as `className`, `style`, `id`, `role`, and `data-*` attributes are passed through to the root wrapper.
 
 ## Development
 

@@ -419,7 +419,7 @@ export default function App() {
                 React package
               </span>
               <span className="truncate text-base font-semibold">
-                Hierachy Diagram
+                Hierarchy Diagram
               </span>
             </span>
           </a>
@@ -695,7 +695,7 @@ const data = [
               <SectionHeading
                 eyebrow="Example 03"
                 title="Program review with wide and deep branches"
-                description="The package also works for status-heavy trees where one stream fans out, another stays shallow, and another runs through a deeper approval path. This example intentionally keeps a roomier layout, so some horizontal scrolling is still acceptable."
+                description="The package also works for status-heavy trees where one stream fans out, another stays shallow, and another runs through a deeper approval path. This example intentionally keeps a roomier layout and demonstrates the recommended pattern for smaller screens: place the diagram inside a horizontal scroll container instead of compressing node content."
                 className="pb-6"
               />
               <div className="overflow-x-auto rounded-3xl border border-slate-200 bg-[linear-gradient(180deg,#0f172a,#111827)] p-5 sm:p-8">
@@ -766,6 +766,11 @@ const data = [
                   }}
                 />
               </div>
+              <p className="pt-4 text-sm leading-6 text-slate-600">
+                For narrower layouts, keep richer node designs readable by
+                preserving card width and letting the wrapper scroll
+                horizontally.
+              </p>
             </Surface>
           </FadeIn>
         </section>

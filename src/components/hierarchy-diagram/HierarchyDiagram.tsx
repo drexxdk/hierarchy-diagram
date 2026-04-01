@@ -57,7 +57,7 @@ export type HierarchyDiagramRenderNodeArgs = {
   isRoot: boolean;
 };
 
-/** Public props for the HierarchyDiagram component. */
+/** Public props for the Hierarchy Diagram component. */
 export type HierarchyDiagramProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children"
@@ -106,7 +106,7 @@ function assertValidHierarchyData(
 ) {
   if (!Array.isArray(nodes)) {
     throw new Error(
-      `HierarchyDiagram expects ${path} to be an array of nodes.`,
+      `Hierarchy Diagram expects ${path} to be an array of nodes.`,
     );
   }
 
@@ -117,12 +117,12 @@ function assertValidHierarchyData(
 
 function validateHierarchyNode(node: HierarchyDiagramNode, path: string) {
   if (node == null || typeof node !== "object") {
-    throw new Error(`HierarchyDiagram expects ${path} to be an object.`);
+    throw new Error(`Hierarchy Diagram expects ${path} to be an object.`);
   }
 
   if (node.children != null && !Array.isArray(node.children)) {
     throw new Error(
-      `HierarchyDiagram expects ${path}.children to be an array.`,
+      `Hierarchy Diagram expects ${path}.children to be an array.`,
     );
   }
 
